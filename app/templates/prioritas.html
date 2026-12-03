@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Prioritas Restok</h1>
+<form method="post" action="{{ url_for('prioritas.hitung_semua') }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <button type="submit" class="btn btn-primary">Hitung Prioritas</button>
+</form>
+
+<div class="row my-3">
+  {% for label, jumlah in ringkasan.items() %}
+  <div class="col"><div class="card card-body">{{ label }}: {{ jumlah }}</div></div>
+  {% endfor %}
+</div>
+
+{% if rows %}
+<div class="table-responsive">
+<table class="table">
+  <thead><tr><th>#</th><th>Nama</th><th>Kategori</th><th>Stok</th><th>Penjualan/minggu</th><th>Skor</th><th>Prioritas</th><th>Dihitung</th><th></th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+    <tr>
+      <td>{{ loop.index }}</td>
+      <td>{{ r.nama }}</td>
+      <td>{{ r.kategori }}</td>
+      <td>{{ r.stok }}</td>
+      <td>{{ r.penjualan_mingguan }}</td>
+      <td>{{ "%.2f"|format(r.skor) if r.skor is not none else "-" }}</td>
+      <td>{{ r.label or "Belum dihitung" }}</td>
+      <td>{{ r.tanggal_hitung|waktu_wib if r.tanggal_hitung else "-" }}</td>
+      <td><a href="{{ url_for('prioritas.detail', id=r.id) }}">Detail</a></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p>Belum ada data barang. <a href="{{ url_for('barang.tambah') }}">Tambah barang</a>.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Detail Perhitungan: {{ barang.nama }}</h1>
+<p>Stok {{ barang.stok }} unit, penjualan {{ barang.penjualan_mingguan }} unit/minggu.
+{% if barang.stok > 100 or barang.penjualan_mingguan > 100 %}Nilai di atas 100 dihitung sebagai 100.{% endif %}</p>
+<p>Hasil tersimpan:
+{% if terakhir %}{{ "%.2f"|format(terakhir.skor) }} ({{ terakhir.label }}), {{ terakhir.tanggal_hitung|waktu_wib }}
+{% else %}Belum dihitung{% endif %}</p>
+
+<h2>1. Fuzzifikasi</h2>
+<div class="table-responsive">
+<table class="table">
+  <thead><tr><th>Variabel</th><th>Himpunan</th><th>Derajat</th></tr></thead>
+  <tbody>
+  {% for var, himpunan in rincian.derajat.items() %}
+    {% for nama, nilai in himpunan.items() %}
+    <tr><td>{{ var|capitalize }}</td><td>{{ nama|capitalize }}</td><td>{{ "%.4f"|format(nilai) }}</td></tr>
+    {% endfor %}
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+
+<h2>2. Aturan aktif (operator MIN)</h2>
+<div class="table-responsive">
+<table class="table">
+  <thead><tr><th>Kode</th><th>Kondisi</th><th>Output</th><th>&alpha;</th><th>z</th><th>&alpha; &times; z</th></tr></thead>
+  <tbody>
+  {% for a in rincian.aturan_aktif %}
+    <tr><td>{{ a.kode }}</td><td>{{ a.kondisi }}</td><td>{{ a.output }}</td>
+        <td>{{ "%.4f"|format(a.alpha) }}</td><td>{{ a.z }}</td><td>{{ "%.4f"|format(a.alpha_z) }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+
+<h2>3. Defuzzifikasi</h2>
+<p>Skor = &Sigma;(&alpha; &times; z) / &Sigma;&alpha;
+ = {{ "%.4f"|format(rincian.total_alpha_z) }} / {{ "%.4f"|format(rincian.total_alpha) }}
+ = <strong>{{ "%.2f"|format(rincian.skor) }}</strong> ({{ rincian.label }})</p>
+{% endblock %}
