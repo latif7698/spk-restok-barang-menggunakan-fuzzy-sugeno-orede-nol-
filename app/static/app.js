@@ -87,4 +87,35 @@
     if (urut) urut.addEventListener("change", function () { halaman = 1; tampil(); });
     tampil();
   });
+
+  // Modal konfirmasi hapus barang
+  var modalHapus = document.getElementById("modal-hapus");
+  if (modalHapus && typeof modalHapus.showModal === "function") {
+    var formTarget = null;
+    var pesanHapus = document.getElementById("modal-hapus-pesan");
+    var tombolBatal = modalHapus.querySelector("[data-batal-hapus]");
+    var tombolSetuju = modalHapus.querySelector("[data-setuju-hapus]");
+
+    document.addEventListener("submit", function (e) {
+      var form = e.target.closest("form[data-konfirmasi-hapus]");
+      if (!form) return;
+      e.preventDefault();
+      formTarget = form;
+      if (pesanHapus) {
+        pesanHapus.textContent = 'Apakah Anda yakin ingin menghapus "' + form.dataset.konfirmasiHapus + '"? Riwayat perhitungan fuzzy barang ini juga akan terhapus.';
+      }
+      modalHapus.showModal();
+    });
+
+    if (tombolBatal) tombolBatal.addEventListener("click", function () { formTarget = null; modalHapus.close(); });
+    if (tombolSetuju) tombolSetuju.addEventListener("click", function () {
+      var f = formTarget;
+      formTarget = null;
+      modalHapus.close();
+      if (f) f.submit();
+    });
+    modalHapus.addEventListener("click", function (e) {
+      if (e.target === modalHapus) { formTarget = null; modalHapus.close(); }
+    });
+  }
 })();

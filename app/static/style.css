@@ -119,6 +119,17 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .form-aksi { display: flex; gap: 10px; margin-top: 24px; }
 .alert { border-radius: 10px; font-size: 13px; }
 
+/* Modal konfirmasi */
+.modal-konfirmasi { border: 0; border-radius: 20px; padding: 24px; width: min(400px, calc(100vw - 32px));
+  background: var(--kartu); color: var(--teks); box-shadow: 0 20px 50px rgba(31, 32, 55, .2); margin: auto; }
+.modal-konfirmasi::backdrop { background: rgba(31, 32, 55, .45); backdrop-filter: blur(2px); }
+.modal-konfirmasi h2 { margin: 0 0 8px; font-size: 17px; font-weight: 700; }
+.modal-konfirmasi p { margin: 0 0 20px; font-size: 13px; color: var(--teks2); }
+.modal-aksi { display: flex; justify-content: flex-end; gap: 10px; }
+.btn-danger { --bs-btn-bg: #E5484D; --bs-btn-border-color: #E5484D; --bs-btn-color: #fff;
+  --bs-btn-hover-bg: #C9373C; --bs-btn-hover-border-color: #C9373C; --bs-btn-hover-color: #fff;
+  --bs-btn-active-bg: #C9373C; --bs-btn-active-border-color: #C9373C; --bs-btn-active-color: #fff; }
+
 /* Layar kecil: rel disembunyikan, sidebar menjadi menu geser, kartu menumpuk */
 @media (max-width: 900px) {
   .rel { display: none; }

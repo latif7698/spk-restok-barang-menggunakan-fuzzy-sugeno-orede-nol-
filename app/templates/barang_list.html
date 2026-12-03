@@ -25,7 +25,7 @@
         <td class="sel-aksi">
           <a class="btn btn-outline-secondary" href="{{ url_for('barang.ubah', id=r.id) }}">Ubah<span class="sr-only"> {{ r.nama }}</span></a>
           <form method="post" action="{{ url_for('barang.hapus', id=r.id) }}" class="d-inline"
-                onsubmit="return confirm('Hapus barang ini?');">
+                data-konfirmasi-hapus="{{ r.nama }}">
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <button type="submit" class="btn btn-outline-danger">Hapus<span class="sr-only"> {{ r.nama }}</span></button>
           </form>
@@ -41,4 +41,13 @@
   <p class="kosong">Belum ada data barang. <a class="tautan" href="{{ url_for('barang.tambah') }}">Tambah barang</a>.</p>
   {% endif %}
 </section>
+
+<dialog id="modal-hapus" class="modal-konfirmasi" aria-labelledby="modal-hapus-judul">
+  <h2 id="modal-hapus-judul">Konfirmasi Hapus</h2>
+  <p id="modal-hapus-pesan">Apakah Anda yakin ingin menghapus barang ini?</p>
+  <div class="modal-aksi">
+    <button type="button" class="btn btn-outline-secondary" data-batal-hapus>Batal</button>
+    <button type="button" class="btn btn-danger" data-setuju-hapus>Ya, Hapus</button>
+  </div>
+</dialog>
 {% endblock %}
