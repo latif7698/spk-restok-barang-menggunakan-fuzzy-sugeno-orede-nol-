@@ -1,9 +1,6 @@
 # Prioritas Restok (Fuzzy Sugeno)
 Sistem pendukung keputusan prioritas restok barang berbasis web.
 
-Status: dokumen perencanaan sudah ada, kode aplikasi belum dibuat.
-Perintah di bawah berlaku setelah kode selesai.
-
 ## Menjalankan lokal
 ```
 python -m venv .venv
@@ -14,4 +11,6 @@ flask --app run init-db
 flask --app run run --debug
 pytest
 ```
+Tes route butuh database terpisah: isi `TEST_DATABASE_URL` (isi tabelnya dihapus tiap tes). Tanpa itu, 6 tes route dilewati.
+
 Dokumen ada di folder `docs/`.

@@ -1,5 +1,8 @@
 {% extends "base.html" %}
+{% block judul %}Terjadi Masalah{% endblock %}
 {% block content %}
-<p>{{ pesan }}</p>
-<a href="{{ url_for('prioritas.index') }}">Kembali ke Prioritas</a>
+<section class="kartu kosong">
+  <p>{{ pesan }}</p>
+  <a class="btn btn-primary" href="{{ url_for('prioritas.index') }}">Kembali ke Prioritas</a>
+</section>
 {% endblock %}

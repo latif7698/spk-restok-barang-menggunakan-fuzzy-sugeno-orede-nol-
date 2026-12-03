@@ -1,20 +1,27 @@
 {% extends "base.html" %}
+{% import "_komponen.html" as k %}
+{% block judul %}{{ judul }}{% endblock %}
 {% block content %}
-<h1>{{ judul }}</h1>
+<section class="kartu form-kartu">
 <form method="post" novalidate>
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="form-grid">
   {% for nama, label, tipe in [("nama", "Nama barang", "text"), ("kategori", "Kategori", "text"),
                                 ("stok", "Stok (unit)", "number"), ("penjualan_mingguan", "Penjualan mingguan (unit)", "number")] %}
-  <div class="mb-3">
+  <div>
     <label class="form-label" for="{{ nama }}">{{ label }}</label>
     <input class="form-control{% if errors[nama] %} is-invalid{% endif %}" id="{{ nama }}" name="{{ nama }}"
            type="{{ tipe }}" value="{{ data[nama] if data[nama] is not none else '' }}"
            {% if tipe == "number" %}min="0" max="1000000" step="1" inputmode="numeric"{% endif %}
-           {% if errors[nama] %}aria-describedby="{{ nama }}-error"{% endif %}>
+           {% if errors[nama] %}aria-invalid="true" aria-describedby="{{ nama }}-error"{% endif %}>
     {% if errors[nama] %}<div class="invalid-feedback" id="{{ nama }}-error">{{ errors[nama] }}</div>{% endif %}
   </div>
   {% endfor %}
-  <button type="submit" class="btn btn-primary">Simpan</button>
-  <a class="btn btn-outline-secondary" href="{{ url_for('barang.daftar') }}">Batal</a>
+  </div>
+  <div class="form-aksi">
+    <button type="submit" class="btn btn-primary">Simpan</button>
+    <a class="btn btn-outline-secondary" href="{{ url_for('barang.daftar') }}">Batal</a>
+  </div>
 </form>
+</section>
 {% endblock %}

@@ -48,9 +48,12 @@ fuzzy-restok/
 │   │   ├── barang_list.html
 │   │   ├── barang_form.html
 │   │   ├── prioritas.html
-│   │   └── detail.html     # langkah perhitungan
+│   │   ├── detail.html     # langkah perhitungan
+│   │   ├── error.html      # halaman 404 dan error CSRF
+│   │   └── _komponen.html  # macro ikon, lencana, kartu statistik, kepala/kaki tabel
 │   └── static/
-│       └── style.css
+│       ├── style.css
+│       └── app.js          # cari, sortir, paginasi tabel, menu geser
 └── tests/
     └── test_sugeno.py
 ```

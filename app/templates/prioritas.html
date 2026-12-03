@@ -1,39 +1,45 @@
 {% extends "base.html" %}
-{% block content %}
-<h1>Prioritas Restok</h1>
+{% import "_komponen.html" as k %}
+{% block judul %}Prioritas Restok{% endblock %}
+{% block aksi %}
 <form method="post" action="{{ url_for('prioritas.hitung_semua') }}">
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
   <button type="submit" class="btn btn-primary">Hitung Prioritas</button>
 </form>
+{% endblock %}
+{% block content %}
+{{ k.statistik([
+  ("prioritas", "Prioritas Tinggi", ringkasan["Tinggi"], "dari " ~ rows|length ~ " barang"),
+  ("prioritas", "Prioritas Sedang", ringkasan["Sedang"], "dari " ~ rows|length ~ " barang"),
+  ("prioritas", "Prioritas Rendah", ringkasan["Rendah"], "dari " ~ rows|length ~ " barang"),
+]) }}
 
-<div class="row my-3">
-  {% for label, jumlah in ringkasan.items() %}
-  <div class="col"><div class="card card-body">{{ label }}: {{ jumlah }}</div></div>
-  {% endfor %}
-</div>
-
-{% if rows %}
-<div class="table-responsive">
-<table class="table">
-  <thead><tr><th>#</th><th>Nama</th><th>Kategori</th><th>Stok</th><th>Penjualan/minggu</th><th>Skor</th><th>Prioritas</th><th>Dihitung</th><th></th></tr></thead>
-  <tbody>
-  {% for r in rows %}
-    <tr>
-      <td>{{ loop.index }}</td>
-      <td>{{ r.nama }}</td>
-      <td>{{ r.kategori }}</td>
-      <td>{{ r.stok }}</td>
-      <td>{{ r.penjualan_mingguan }}</td>
-      <td>{{ "%.2f"|format(r.skor) if r.skor is not none else "-" }}</td>
-      <td>{{ r.label or "Belum dihitung" }}</td>
-      <td>{{ r.tanggal_hitung|waktu_wib if r.tanggal_hitung else "-" }}</td>
-      <td><a href="{{ url_for('prioritas.detail', id=r.id) }}">Detail</a></td>
-    </tr>
-  {% endfor %}
-  </tbody>
-</table>
-</div>
-{% else %}
-<p>Belum ada data barang. <a href="{{ url_for('barang.tambah') }}">Tambah barang</a>.</p>
-{% endif %}
+<section class="kartu" data-tabel>
+  {{ k.kepala_tabel("Daftar Prioritas", "Urut skor tertinggi", [("skor:desc", "Skor tertinggi"), ("skor:asc", "Skor terendah"), ("nama:asc", "Nama A-Z")]) }}
+  {% if rows %}
+  <div class="table-responsive">
+  <table class="tabel">
+    <thead><tr><th>Nama</th><th>Kategori</th><th>Stok</th><th>Penjualan/minggu</th><th>Skor</th><th>Prioritas</th><th>Dihitung</th><th><span class="sr-only">Aksi</span></th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+      <tr data-nama="{{ r.nama }}" data-skor="{{ r.skor if r.skor is not none else '' }}">
+        <td>{{ r.nama }}</td>
+        <td>{{ r.kategori }}</td>
+        <td>{{ r.stok }}</td>
+        <td>{{ r.penjualan_mingguan }}</td>
+        <td>{{ "%.2f"|format(r.skor) if r.skor is not none else "-" }}</td>
+        <td>{{ k.lencana(r.label) }}</td>
+        <td>{{ r.tanggal_hitung|waktu_wib if r.tanggal_hitung else "-" }}</td>
+        <td><a class="tautan" href="{{ url_for('prioritas.detail', id=r.id) }}">Detail<span class="sr-only"> {{ r.nama }}</span></a></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="kosong" data-kosong hidden>Tidak ada barang yang cocok dengan pencarian.</p>
+  {{ k.kaki_tabel() }}
+  {% else %}
+  <p class="kosong">Belum ada data barang. <a class="tautan" href="{{ url_for('barang.tambah') }}">Tambah barang</a>.</p>
+  {% endif %}
+</section>
 {% endblock %}

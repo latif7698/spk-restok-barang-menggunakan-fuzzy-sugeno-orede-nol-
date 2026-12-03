@@ -1,33 +1,44 @@
 {% extends "base.html" %}
+{% import "_komponen.html" as k %}
+{% block judul %}Data Barang{% endblock %}
+{% block aksi %}<a class="btn btn-primary" href="{{ url_for('barang.tambah') }}">Tambah Barang</a>{% endblock %}
 {% block content %}
-<h1>Data Barang</h1>
-<a class="btn btn-primary" href="{{ url_for('barang.tambah') }}">Tambah Barang</a>
+{{ k.statistik([
+  ("barang", "Total Barang", rows|length, "jenis barang"),
+  ("barang", "Total Stok", rows|sum(attribute="stok"), "unit"),
+  ("barang", "Total Penjualan", rows|sum(attribute="penjualan_mingguan"), "unit per minggu"),
+]) }}
 
-{% if rows %}
-<div class="table-responsive">
-<table class="table">
-  <thead><tr><th>Nama</th><th>Kategori</th><th>Stok</th><th>Penjualan/minggu</th><th>Aksi</th></tr></thead>
-  <tbody>
-  {% for r in rows %}
-    <tr>
-      <td>{{ r.nama }}</td>
-      <td>{{ r.kategori }}</td>
-      <td>{{ r.stok }}</td>
-      <td>{{ r.penjualan_mingguan }}</td>
-      <td>
-        <a class="btn btn-outline-secondary" href="{{ url_for('barang.ubah', id=r.id) }}">Ubah</a>
-        <form method="post" action="{{ url_for('barang.hapus', id=r.id) }}" class="d-inline"
-              onsubmit="return confirm('Hapus barang ini?');">
-          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-          <button type="submit" class="btn btn-outline-danger">Hapus</button>
-        </form>
-      </td>
-    </tr>
-  {% endfor %}
-  </tbody>
-</table>
-</div>
-{% else %}
-<p>Belum ada data barang.</p>
-{% endif %}
+<section class="kartu" data-tabel>
+  {{ k.kepala_tabel("Semua Barang", "Data barang tersimpan", [("id:desc", "Terbaru"), ("id:asc", "Terlama"), ("nama:asc", "Nama A-Z")]) }}
+  {% if rows %}
+  <div class="table-responsive">
+  <table class="tabel">
+    <thead><tr><th>Nama</th><th>Kategori</th><th>Stok</th><th>Penjualan/minggu</th><th>Aksi</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+      <tr data-id="{{ r.id }}" data-nama="{{ r.nama }}">
+        <td>{{ r.nama }}</td>
+        <td>{{ r.kategori }}</td>
+        <td>{{ r.stok }}</td>
+        <td>{{ r.penjualan_mingguan }}</td>
+        <td class="sel-aksi">
+          <a class="btn btn-outline-secondary" href="{{ url_for('barang.ubah', id=r.id) }}">Ubah<span class="sr-only"> {{ r.nama }}</span></a>
+          <form method="post" action="{{ url_for('barang.hapus', id=r.id) }}" class="d-inline"
+                onsubmit="return confirm('Hapus barang ini?');">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="btn btn-outline-danger">Hapus<span class="sr-only"> {{ r.nama }}</span></button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="kosong" data-kosong hidden>Tidak ada barang yang cocok dengan pencarian.</p>
+  {{ k.kaki_tabel() }}
+  {% else %}
+  <p class="kosong">Belum ada data barang. <a class="tautan" href="{{ url_for('barang.tambah') }}">Tambah barang</a>.</p>
+  {% endif %}
+</section>
 {% endblock %}

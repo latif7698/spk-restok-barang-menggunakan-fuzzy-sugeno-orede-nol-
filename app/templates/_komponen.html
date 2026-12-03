@@ -1,0 +1,65 @@
+{# Ikon garis 20px; nama: prioritas, barang, tambah, cari, menu, kiri, kanan #}
+{% macro ikon(nama) -%}
+<svg class="ikon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+{%- if nama == "prioritas" %}<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>
+{%- elif nama == "barang" %}<path d="M21 8l-9-5-9 5v8l9 5 9-5V8zM3 8l9 5 9-5M12 13v8"/>
+{%- elif nama == "tambah" %}<path d="M12 5v14M5 12h14"/>
+{%- elif nama == "cari" %}<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>
+{%- elif nama == "menu" %}<path d="M4 6h16M4 12h16M4 18h16"/>
+{%- elif nama == "kiri" %}<path d="M15 6l-6 6 6 6"/>
+{%- elif nama == "kanan" %}<path d="M9 6l6 6-6 6"/>
+{%- endif -%}
+</svg>
+{%- endmacro %}
+
+{# Lencana status berupa teks; warna hanya pelengkap #}
+{% macro lencana(label) -%}
+<span class="lencana lencana-{{ {'Tinggi': 'tinggi', 'Sedang': 'sedang', 'Rendah': 'rendah'}.get(label, 'belum') }}">{{ label or "Belum dihitung" }}</span>
+{%- endmacro %}
+
+{# Kartu statistik 3 kolom; item = (ikon, label, angka, keterangan) #}
+{% macro statistik(items) -%}
+<section class="kartu statistik" aria-label="Ringkasan">
+  {% for ik, label, angka, ket in items %}
+  <div class="stat">
+    <span class="stat-ikon">{{ ikon(ik) }}</span>
+    <div>
+      <div class="teks-kecil">{{ label }}</div>
+      <div class="stat-angka">{{ angka }}</div>
+      <div class="teks-kecil">{{ ket }}</div>
+    </div>
+  </div>
+  {% endfor %}
+</section>
+{%- endmacro %}
+
+{# Kepala kartu tabel: judul, subjudul, kolom cari, dropdown sortir; opsi = [(nilai, teks)] #}
+{% macro kepala_tabel(judul, sub, opsi) -%}
+<div class="kartu-kepala">
+  <div>
+    <h2 class="kartu-judul">{{ judul }}</h2>
+    <div class="kartu-sub">{{ sub }}</div>
+  </div>
+  <div class="kartu-alat" hidden data-alat>
+    <label class="cari">
+      <span class="sr-only">Cari barang</span>
+      {{ ikon("cari") }}
+      <input type="search" placeholder="Cari" data-cari autocomplete="off">
+    </label>
+    <label class="urut">
+      <span class="teks-kecil">Urutkan :</span>
+      <select data-urut aria-label="Urutkan tabel">
+        {% for nilai, teks in opsi %}<option value="{{ nilai }}">{{ teks }}</option>{% endfor %}
+      </select>
+    </label>
+  </div>
+</div>
+{%- endmacro %}
+
+{# Kaki tabel: teks "Menampilkan data" dan paginasi, diisi app.js #}
+{% macro kaki_tabel() -%}
+<div class="kartu-kaki" data-kaki hidden>
+  <div class="teks-kecil" data-info aria-live="polite"></div>
+  <nav class="halaman" aria-label="Halaman data" data-halaman></nav>
+</div>
+{%- endmacro %}
